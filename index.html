@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Aleksandra | Fitnes Trener — Demo sajt | Weblo</title>
+  <title>Aleksandra | Fitness Coach — Demo Site | Weblo</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -15,7 +15,7 @@
 <body>
   <!-- DEMO BANNER -->
   <div class="demo-banner">
-    <p>
+    <p data-i18n="demoBanner">
       <strong>PRIKAZ NAŠIH MOGUĆNOSTI:</strong> Ovo je demo verzija sajta kreirana za
       <strong>@alekss.fitt</strong> od strane <strong>Weblo</strong> studija. Sve slike, snimci i
       podaci se mogu zameniti vašim autentičnim sadržajem u roku od 24h.
@@ -26,13 +26,21 @@
   <header class="navbar">
     <div class="container nav-container">
       <a href="#" class="logo">ALEKSANDRA<span>.FITT</span></a>
+
       <nav class="nav-links" id="navLinks">
-        <a href="#o-meni">O meni</a>
-        <a href="#usluge">Usluge</a>
-        <a href="#galerija">Galerija</a>
-        <a href="#rezultati">Rezultati</a>
-        <a href="#kontakt" class="btn-nav">Zakaži konsultacije</a>
+        <a href="#about" data-i18n="navAbout">O meni</a>
+        <a href="#services" data-i18n="navServices">Usluge</a>
+        <a href="#gallery" data-i18n="navGallery">Galerija</a>
+        <a href="#testimonials" data-i18n="navResults">Rezultati</a>
+        <a href="#contact" class="btn-nav" data-i18n="navBook">Zakaži konsultacije</a>
+
+        <!-- JEZIK SWITCHER (SR / EN) -->
+        <div class="lang-switch" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn active" data-lang="sr">SR</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
       </nav>
+
       <button class="hamburger" id="hamburger" aria-label="Otvori meni">
         <span></span>
         <span></span>
@@ -44,21 +52,33 @@
   <!-- HERO SEKCIJA -->
   <section class="hero">
     <div class="hero-overlay"></div>
-    <!-- ZAMENI: ubaci njen video (npr. trening.mp4) ili sliku u CSS .hero -->
-    <video class="hero-video" autoplay muted loop playsinline poster="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=1600&q=80">
-      <source src="assets/hero-trening.mp4" type="video/mp4" />
+    <video
+      class="hero-video"
+      autoplay
+      muted
+      loop
+      playsinline
+      poster="slike/slika1.jpg"
+    >
+      <!-- Kada preuzmeš njen video, ubaci ga u assets/hero-video.mp4 -->
+      <source src="assets/hero-video.mp4" type="video/mp4" />
     </video>
 
     <div class="container hero-content">
-      <span class="badge">Personalni & Online Trener</span>
-      <h1>Izgradi telo i navike u kojima ćeš <em>uživati</em></h1>
-      <p>
+      <span class="badge" data-i18n="heroBadge">Personalni & Online Trener</span>
+      <h1 data-i18n="heroTitle">Izgradi telo i navike u kojima ćeš <em>uživati</em></h1>
+      <p data-i18n="heroText">
         Individualni planovi treninga, realan pristup ishrani i kontinuirana podrška — bez
         izgladnjivanja i nerealnih obećanja.
       </p>
       <div class="hero-buttons">
-        <a href="#usluge" class="btn btn-primary">Pogledaj pakete</a>
-        <a href="https://www.instagram.com/alekss.fitt/" target="_blank" rel="noopener" class="btn btn-outline">
+        <a href="#services" class="btn btn-primary" data-i18n="heroBtnPrimary">Pogledaj pakete</a>
+        <a
+          href="https://www.instagram.com/alekss.fitt/"
+          target="_blank"
+          rel="noopener"
+          class="btn btn-outline"
+        >
           Instagram @alekss.fitt
         </a>
       </div>
@@ -66,138 +86,181 @@
   </section>
 
   <!-- O MENI -->
-  <section id="o-meni" class="section">
+  <section id="about" class="section">
     <div class="container about-grid">
       <div class="about-image">
-        <!-- ZAMENI: njena portretna slika sa Instagrama -->
         <img
-          src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?auto=format&fit=crop&w=900&q=80"
-          alt="Aleksandra Fitnes Trener"
+          src="slike/slika2.jpg"
+          alt="Aleksandra Fitness Coach"
         />
         <div class="exp-badge">
           <span class="exp-num">100+</span>
-          <span class="exp-text">Zadovoljnih klijenata</span>
+          <span class="exp-text" data-i18n="aboutExp">Zadovoljnih klijenata</span>
         </div>
       </div>
 
       <div class="about-text">
-        <span class="section-tag">O treneru</span>
-        <h2>Zdravo, ja sam Aleksandra</h2>
-        <p>
+        <span class="section-tag" data-i18n="aboutTag">O treneru</span>
+        <h2 data-i18n="aboutTitle">Zdravo, ja sam Aleksandra</h2>
+        <p data-i18n="aboutP1">
           Verujem da fitnes nije kazna za ono što si pojela, već način da se osećaš snažno,
           energično i samopouzdano svakog dana. Kroz personalizovan rad pomažem ženama da
           izgrade zdrave navike koje traju godinama.
         </p>
-        <p>
+        <p data-i18n="aboutP2">
           Bilo da treniraš u teretani ili od kuće, tu sam da ti pokažem pravilnu tehniku,
           prilagodim ishranu tvom tempu života i budem ti podrška na svakom koraku.
         </p>
         <ul class="about-features">
-          <li>✓ Sertifikovani personalni trener</li>
-          <li>✓ Individualan pristup svakom klijentu</li>
-          <li>✓ Praćenje napretka i redovne korekcije</li>
-          <li>✓ Održivi planovi ishrane bez strogih dijeta</li>
+          <li data-i18n="aboutF1">✓ Sertifikovani personalni trener</li>
+          <li data-i18n="aboutF2">✓ Individualan pristup svakom klijentu</li>
+          <li data-i18n="aboutF3">✓ Praćenje napretka i redovne korekcije</li>
+          <li data-i18n="aboutF4">✓ Održivi planovi ishrane bez strogih dijeta</li>
         </ul>
-        <a href="#kontakt" class="btn btn-primary">Započni svoju transformaciju</a>
+        <a href="#contact" class="btn btn-primary" data-i18n="aboutBtn">
+          Započni svoju transformaciju
+        </a>
       </div>
     </div>
   </section>
 
   <!-- USLUGE / PAKETI -->
-  <section id="usluge" class="section bg-light">
+  <section id="services" class="section bg-light">
     <div class="container">
       <div class="section-header">
-        <span class="section-tag">Programi & Usluge</span>
-        <h2>Izaberi plan koji ti najviše odgovara</h2>
-        <p>Svi programi se prilagođavaju tvom trenutnom nivou forme, cilju i obavezama.</p>
+        <span class="section-tag" data-i18n="servicesTag">Programi & Usluge</span>
+        <h2 data-i18n="servicesTitle">Izaberi plan koji ti najviše odgovara</h2>
+        <p data-i18n="servicesDesc">
+          Svi programi se prilagođavaju tvom trenutnom nivou forme, cilju i obavezama.
+        </p>
       </div>
 
       <div class="pricing-grid">
         <!-- PAKET 1 -->
         <div class="price-card">
-          <h3>Online Coaching</h3>
-          <p class="price-desc">Idealno ako želiš potpunu slobodu gde i kada treniraš.</p>
-          <div class="price">50€<span>/mesec</span></div>
+          <h3 data-i18n="p1Title">Online Coaching</h3>
+          <p class="price-desc" data-i18n="p1Desc">
+            Idealno ako želiš potpunu slobodu gde i kada treniraš.
+          </p>
+          <div class="price">50€<span data-i18n="perMonth">/mesec</span></div>
           <ul>
-            <li>Personalizovan plan treninga (teretana/kuća)</li>
-            <li>Smernice i predlozi obroka</li>
-            <li>Video objašnjenja svake vežbe</li>
-            <li>Nedeljni check-in i korekcije</li>
-            <li>24/7 podrška putem poruka</li>
+            <li data-i18n="p1F1">Personalizovan plan treninga (teretana/kuća)</li>
+            <li data-i18n="p1F2">Smernice i predlozi obroka</li>
+            <li data-i18n="p1F3">Video objašnjenja svake vežbe</li>
+            <li data-i18n="p1F4">Nedeljni check-in i korekcije</li>
+            <li data-i18n="p1F5">Podrška putem poruka</li>
           </ul>
-          <a href="#kontakt" class="btn btn-outline-dark full-width">Prijavi se</a>
+          <a href="#contact" class="btn btn-outline-dark full-width" data-i18n="p1Btn">
+            Prijavi se
+          </a>
         </div>
 
         <!-- PAKET 2 (POPULAR) -->
         <div class="price-card featured">
-          <div class="popular-tag">Najpopularnije</div>
-          <h3>1-na-1 Personalni treninzi</h3>
-          <p class="price-desc">Maksimalan fokus, ispravka forme i brži rezultati uz moj nadzor.</p>
-          <div class="price">120€<span>/12 treninga</span></div>
+          <div class="popular-tag" data-i18n="popularTag">Najpopularnije</div>
+          <h3 data-i18n="p2Title">1-na-1 Personalni treninzi</h3>
+          <p class="price-desc" data-i18n="p2Desc">
+            Maksimalan fokus, ispravka forme i brži rezultati uz moj nadzor.
+          </p>
+          <div class="price">120€<span data-i18n="per12">/12 treninga</span></div>
           <ul>
-            <li>Treninzi uživo sa trenerom</li>
-            <li>Detaljna analiza pokreta i tehnike</li>
-            <li>Kompletan plan ishrane</li>
-            <li>Praćenje napretka i merenja</li>
-            <li>Stalna motivacija i podrška</li>
+            <li data-i18n="p2F1">Treninzi uživo sa trenerom</li>
+            <li data-i18n="p2F2">Detaljna analiza pokreta i tehnike</li>
+            <li data-i18n="p2F3">Kompletan plan ishrane</li>
+            <li data-i18n="p2F4">Praćenje napretka i merenja</li>
+            <li data-i18n="p2F5">Stalna motivacija i podrška</li>
           </ul>
-          <a href="#kontakt" class="btn btn-primary full-width">Rezerviši termin</a>
+          <a href="#contact" class="btn btn-primary full-width" data-i18n="p2Btn">
+            Rezerviši termin
+          </a>
         </div>
 
         <!-- PAKET 3 -->
         <div class="price-card">
-          <h3>Plan treninga + Ishrana</h3>
-          <p class="price-desc">Jednokratan program napravljen tačno po tvojim merama.</p>
-          <div class="price">40€<span>/jednokratno</span></div>
+          <h3 data-i18n="p3Title">Plan treninga + Ishrana</h3>
+          <p class="price-desc" data-i18n="p3Desc">
+            Jednokratan program napravljen tačno po tvojim merama.
+          </p>
+          <div class="price">40€<span data-i18n="oneTime">/jednokratno</span></div>
           <ul>
-            <li>Plan treninga za 8 nedelja</li>
-            <li>Kalkulacija kalorija i makronutrijenata</li>
-            <li>Lista namirnica i ideje za recepte</li>
-            <li>PDF vodič za napredak</li>
+            <li data-i18n="p3F1">Plan treninga za 8 nedelja</li>
+            <li data-i18n="p3F2">Kalkulacija kalorija i makronutrijenata</li>
+            <li data-i18n="p3F3">Lista namirnica i ideje za recepte</li>
+            <li data-i18n="p3F4">PDF vodič za napredak</li>
           </ul>
-          <a href="#kontakt" class="btn btn-outline-dark full-width">Poruči plan</a>
+          <a href="#contact" class="btn btn-outline-dark full-width" data-i18n="p3Btn">
+            Poruči plan
+          </a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- GALERIJA (SLIKE I SNIMCI SA INSTAGRAMA) -->
-  <section id="galerija" class="section">
+  <!-- GALERIJA -->
+  <section id="gallery" class="section">
     <div class="container">
       <div class="section-header">
         <span class="section-tag">@alekss.fitt</span>
-        <h2>Slike i snimci sa treninga</h2>
-        <p>Ovde će biti prikazane tvoje originalne fotografije i Reels snimci sa Instagram profila.</p>
+        <h2 data-i18n="galleryTitle">Slike i snimci sa treninga</h2>
+        <p data-i18n="galleryDesc">
+          Prikaz fotografija i video-slotova spremnih za vaše originalne Instagram objave i Reels snimke.
+        </p>
       </div>
 
       <div class="gallery-grid">
-        <!-- ZAMENI src sa njenim slikama / videima -->
         <div class="gallery-item">
-          <img src="https://images.unsplash.com/photo-1518310383802-640c2de311b2?auto=format&fit=crop&w=700&q=80" alt="Trening 1" />
+          <img
+            src="slike/slika3.jpg"
+            alt="Training 1"
+          />
         </div>
         <div class="gallery-item">
-          <img src="https://images.unsplash.com/photo-1548690312-e3b507d8c110?auto=format&fit=crop&w=700&q=80" alt="Trening 2" />
+          <img
+            src="slike/slika4.jpg"
+            alt="Training 2"
+          />
         </div>
         <div class="gallery-item">
-          <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=700&q=80" alt="Trening 3" />
+          <img
+            src="slike/slika5.jpg"
+            alt="Training 3"
+          />
         </div>
         <div class="gallery-item">
-          <img src="https://images.unsplash.com/photo-1574680096145-d05b474e2155?auto=format&fit=crop&w=700&q=80" alt="Trening 4" />
+          <img
+            src="slike/slika6.jpg"
+            alt="Training 4"
+          />
         </div>
         <div class="gallery-item video-item">
-          <!-- Primer za njen Reels video -->
-          <video muted loop playsinline controls poster="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=700&q=80">
+          <video
+            muted
+            loop
+            playsinline
+            controls
+            poster="slike/slika7.jpg"
+          >
+            <!-- Ubaci njen Reels snimak u assets/reels-1.mp4 -->
             <source src="assets/reels-1.mp4" type="video/mp4" />
           </video>
-          <span class="video-label">Reels prikaz</span>
+          <span class="video-label" data-i18n="videoLabel">Reels prikaz</span>
         </div>
         <div class="gallery-item">
-          <img src="https://images.unsplash.com/photo-1594381898411-846e7d193883?auto=format&fit=crop&w=700&q=80" alt="Trening 6" />
+          <img
+            src="slike/slika1.jpg"
+            alt="Training 6"
+          />
         </div>
       </div>
 
       <div class="center-btn">
-        <a href="https://www.instagram.com/alekss.fitt/" target="_blank" rel="noopener" class="btn btn-primary">
+        <a
+          href="https://www.instagram.com/alekss.fitt/"
+          target="_blank"
+          rel="noopener"
+          class="btn btn-primary"
+          data-i18n="galleryBtn"
+        >
           Zaprati na Instagramu
         </a>
       </div>
@@ -205,30 +268,30 @@
   </section>
 
   <!-- REZULTATI / UTISCI -->
-  <section id="rezultati" class="section bg-light">
+  <section id="testimonials" class="section bg-light">
     <div class="container">
       <div class="section-header">
-        <span class="section-tag">Utisci klijenata</span>
-        <h2>Šta kažu devojke koje treniraju sa mnom</h2>
+        <span class="section-tag" data-i18n="testTag">Utisci klijenata</span>
+        <h2 data-i18n="testTitle">Šta kažu devojke koje treniraju sa mnom</h2>
       </div>
 
       <div class="testimonials-grid">
         <div class="testimonial-card">
-          <p>
+          <p data-i18n="t1Text">
             „Za 3 meseca uz Aleksandru sam skinula 7 kg i prvi put u životu mi je trening deo
             rutine kojem se radujem. Najveća podrška!“
           </p>
           <strong>— Milica, 26</strong>
         </div>
         <div class="testimonial-card">
-          <p>
+          <p data-i18n="t2Text">
             „Konačno sam naučila pravilnu tehniku i kako da jedem sve što volim, a da ipak vidim
             rezultate u ogledalu.“
           </p>
           <strong>— Jana, 29</strong>
         </div>
         <div class="testimonial-card">
-          <p>
+          <p data-i18n="t3Text">
             „Online coaching je pun pogodak za moj raspored. Svake nedelje dobijam jasan feedback
             i motivaciju da ne odustanem.“
           </p>
@@ -239,44 +302,65 @@
   </section>
 
   <!-- KONTAKT -->
-  <section id="kontakt" class="section">
+  <section id="contact" class="section">
     <div class="container contact-grid">
       <div class="contact-info">
-        <span class="section-tag">Kontakt</span>
-        <h2>Spremna si za prvi korak?</h2>
-        <p>
+        <span class="section-tag" data-i18n="contactTag">Kontakt</span>
+        <h2 data-i18n="contactTitle">Spremna si za prvi korak?</h2>
+        <p data-i18n="contactDesc">
           Pošalji poruku sa svojim ciljem i javiću ti se u najkraćem roku sa predlogom programa
           koji ti najviše odgovara.
         </p>
         <div class="contact-details">
-          <p><strong>Instagram:</strong> <a href="https://www.instagram.com/alekss.fitt/" target="_blank" rel="noopener">@alekss.fitt</a></p>
-          <p><strong>Email:</strong> aleksandra.fitt@primer.rs</p>
-          <p><strong>Lokacija:</strong> Uživo (Srbija) / Online ceo svet</p>
+          <p>
+            <strong>Instagram:</strong>
+            <a href="https://www.instagram.com/alekss.fitt/" target="_blank" rel="noopener">
+              @alekss.fitt
+            </a>
+          </p>
+          <p><strong>Email:</strong> aleksandra.fitt@example.com</p>
+          <p>
+            <strong data-i18n="locLabel">Lokacija:</strong>
+            <span data-i18n="locValue">Uživo / Online ceo svet</span>
+          </p>
         </div>
       </div>
 
       <form class="contact-form" id="contactForm">
         <div class="form-group">
-          <label for="name">Ime i prezime</label>
-          <input type="text" id="name" placeholder="Tvoje ime" required />
+          <label for="name" data-i18n="fName">Ime i prezime</label>
+          <input type="text" id="name" data-i18n-placeholder="fNamePh" placeholder="Tvoje ime" required />
         </div>
         <div class="form-group">
-          <label for="email">Email ili Instagram</label>
-          <input type="text" id="email" placeholder="@tvojprofil ili email" required />
+          <label for="email" data-i18n="fEmail">Email ili Instagram</label>
+          <input
+            type="text"
+            id="email"
+            data-i18n-placeholder="fEmailPh"
+            placeholder="@tvojprofil ili email"
+            required
+          />
         </div>
         <div class="form-group">
-          <label for="program">Zanima me</label>
+          <label for="program" data-i18n="fProgram">Zanima me</label>
           <select id="program">
-            <option>Online Coaching</option>
-            <option>1-na-1 Personalni treninzi</option>
-            <option>Plan treninga + Ishrana</option>
+            <option data-i18n="opt1">Online Coaching</option>
+            <option data-i18n="opt2">1-na-1 Personalni treninzi</option>
+            <option data-i18n="opt3">Plan treninga + Ishrana</option>
           </select>
         </div>
         <div class="form-group">
-          <label for="message">Poruka / Cilj</label>
-          <textarea id="message" rows="4" placeholder="Napiši ukratko svoj cilj..."></textarea>
+          <label for="message" data-i18n="fMsg">Poruka / Cilj</label>
+          <textarea
+            id="message"
+            rows="4"
+            data-i18n-placeholder="fMsgPh"
+            placeholder="Napiši ukratko svoj cilj..."
+          ></textarea>
         </div>
-        <button type="submit" class="btn btn-primary full-width">Pošalji upit</button>
+        <button type="submit" class="btn btn-primary full-width" data-i18n="fBtn">
+          Pošalji upit
+        </button>
         <p class="form-status" id="formStatus"></p>
       </form>
     </div>
@@ -285,8 +369,8 @@
   <!-- FOOTER -->
   <footer class="footer">
     <div class="container footer-content">
-      <p>© 2026 <strong>Aleksandra | Fitnes Trener</strong>. Sva prava zadržana.</p>
-      <p class="weblo-credit">
+      <p data-i18n="footerCopy">© 2026 <strong>Aleksandra | Fitnes Trener</strong>. Sva prava zadržana.</p>
+      <p class="weblo-credit" data-i18n="footerCredit">
         Demo sajt — prikaz mogućnosti izradio
         <a href="https://weblostudio.com" target="_blank" rel="noopener">Weblo Studio</a>
       </p>
